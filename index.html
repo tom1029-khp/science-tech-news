@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Science & Technology News｜科学・技術ニュースリンク集</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --ink: #182235;
+      --muted: #657187;
+      --line: #e3e9f1;
+      --accent: #2864dc;
+      --accent-soft: #eaf1ff;
+      --navy: #101827;
+      --shadow: 0 8px 24px rgba(22, 38, 65, .06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP",
+                   "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .hero {
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(64,130,255,.28), transparent 28%),
+        linear-gradient(125deg, #101827 0%, #172b4d 65%, #1c3c68 100%);
+      padding: 48px 22px 42px;
+    }
+    .hero-inner, main, footer { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      color: #9dbdff; font-size: .76rem; font-weight: 800;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    h1 { margin: 9px 0 8px; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; }
+    .subtitle { color: #c7d2e3; margin: 0; max-width: 650px; }
+    .hero-meta { margin-top: 22px; display: flex; gap: 9px; flex-wrap: wrap; }
+    .hero-meta span {
+      border: 1px solid rgba(255,255,255,.2); color: #e4edfb;
+      padding: 5px 10px; border-radius: 999px; font-size: .78rem;
+    }
+    main { padding: 28px 22px 54px; }
+    .toolbar {
+      display: grid; grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 12px; margin-bottom: 17px;
+    }
+    .search-wrap { position: relative; }
+    .search-wrap span {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: #8793a6; pointer-events: none;
+    }
+    input[type="search"] {
+      width: 100%; min-height: 46px; border: 1px solid var(--line);
+      border-radius: 12px; background: var(--surface); padding: 10px 14px 10px 42px;
+      font: inherit; outline: none; box-shadow: 0 2px 8px rgba(20,35,60,.025);
+    }
+    input[type="search"]:focus { border-color: #8eaff7; box-shadow: 0 0 0 3px #dce8ff; }
+    .count {
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .86rem; white-space: nowrap;
+      padding: 0 5px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; }
+    .filter {
+      border: 1px solid var(--line); background: #fff; color: #526078;
+      padding: 7px 13px; border-radius: 999px; font: inherit;
+      font-size: .82rem; cursor: pointer; transition: .15s ease;
+    }
+    .filter:hover { border-color: #a9bde4; color: var(--accent); }
+    .filter.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .section { margin: 0 0 32px; }
+    .section-head {
+      display: flex; align-items: baseline; gap: 10px;
+      margin: 0 0 13px; padding-bottom: 9px; border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 { font-size: 1.05rem; margin: 0; }
+    .section-head small { color: var(--muted); font-size: .76rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 15px;
+      padding: 17px 17px 15px; min-height: 158px; display: flex; flex-direction: column;
+      box-shadow: var(--shadow); transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(22,38,65,.10); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag {
+      display: inline-block; border-radius: 6px; padding: 3px 7px;
+      color: #315b9e; background: var(--accent-soft); font-size: .7rem; font-weight: 700;
+    }
+    .external { color: #a1aaba; font-size: .95rem; }
+    .card h3 { margin: 11px 0 5px; font-size: 1rem; line-height: 1.4; }
+    .card p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .card a { text-decoration: none; }
+    .card a:hover h3 { color: var(--accent); }
+    .url {
+      margin-top: auto; padding-top: 12px; color: #8793a6;
+      font-size: .69rem; overflow-wrap: anywhere;
+    }
+    .empty {
+      display: none; text-align: center; background: #fff; border: 1px dashed #cbd5e3;
+      color: var(--muted); border-radius: 14px; padding: 35px 15px;
+    }
+    .note {
+      background: #eaf0f8; border: 1px solid #dce5f1; color: #58677d;
+      padding: 13px 15px; border-radius: 12px; font-size: .78rem; margin-top: 34px;
+    }
+    footer { padding: 0 22px 30px; color: #8793a6; font-size: .75rem; }
+    @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 560px) {
+      .hero { padding: 36px 18px 32px; }
+      main { padding: 22px 16px 42px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .count { justify-content: flex-start; }
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      footer { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Curated reading list</div>
+      <h1>Science &amp; Technology News</h1>
+      <p class="subtitle">科学・技術・研究開発の情報をまとめたリンク集。気になる分野からニュースサイトをチェックできます。</p>
+      <div class="hero-meta">
+        <span>科学・研究</span><span>製造・エレクトロニクス</span>
+        <span>宇宙・自然</span><span>ディスプレイ</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="サイト名・キーワードで検索…" aria-label="サイトを検索">
+      </div>
+      <div class="count" id="count" aria-live="polite">13サイト</div>
+    </div>
+
+    <nav class="filters" aria-label="分野で絞り込む">
+      <button class="filter active" data-filter="all">すべて</button>
+      <button class="filter" data-filter="research">科学・研究</button>
+      <button class="filter" data-filter="industry">製造・技術</button>
+      <button class="filter" data-filter="tech">IT・テクノロジー</button>
+      <button class="filter" data-filter="space">宇宙・自然</button>
+      <button class="filter" data-filter="display">ディスプレイ</button>
+    </nav>
+
+    <div id="sections">
+      <section class="section" data-section="research">
+        <div class="section-head"><h2>科学・化学・研究</h2><small>研究成果、化学、研究現場</small></div>
+        <div class="grid">
+          <article class="card" data-category="research" data-search="chem-station ケムステ 化学 有機化学 分子 研究">
+            <div class="card-top"><span class="tag">化学</span><span class="external">↗</span></div>
+            <a href="https://www.chem-station.com/" target="_blank" rel="noopener noreferrer"><h3>Chem-Station（ケムステ）</h3></a>
+            <p>化学情報を幅広く集約した化学ポータル。研究トピック、化学者向け解説、書籍・試薬など。</p>
+            <div class="url">chem-station.com</div>
+          </article>
+          <article class="card" data-category="research" data-search="science portal JST 科学技術 ニュース 研究成果">
+            <div class="card-top"><span class="tag">科学全般</span><span class="external">↗</span></div>
+            <a href="https://scienceportal.jst.go.jp/" target="_blank" rel="noopener noreferrer"><h3>Science Portal（JST）</h3></a>
+            <p>科学技術振興機構（JST）が運営。科学ニュース、研究者の視点、イベント、研究機関の発表など。</p>
+            <div class="url">scienceportal.jst.go.jp</div>
+          </article>
+          <article class="card" data-category="research" data-search="Lab BRAINS ラボブレインズ 研究者 実験 研究">
+            <div class="card-top"><span class="tag">研究現場</span><span class="external">↗</span></div>
+            <a href="https://lab-brains.as-1.co.jp/" target="_blank" rel="noopener noreferrer"><h3>Lab BRAINS</h3></a>
+            <p>研究者向けメディア。研究の話題や研究現場の課題、技術・製品に関する情報を紹介。</p>
+            <div class="url">lab-brains.as-1.co.jp</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-section="industry">
+        <div class="section-head"><h2>製造・産業・エレクトロニクス</h2><small>ものづくり、電子部品、産業動向</small></div>
+        <div class="grid">
+          <article class="card" data-category="industry" data-search="MONOist モノイスト 製造業 ものづくり 技術">
+            <div class="card-top"><span class="tag">ものづくり</span><span class="external">↗</span></div>
+            <a href="https://monoist.itmedia.co.jp/" target="_blank" rel="noopener noreferrer"><h3>MONOist</h3></a>
+            <p>製造業のエンジニア向け専門メディア。設計、製造、組み込み、オートモーティブなど。</p>
+            <div class="url">monoist.itmedia.co.jp</div>
+          </article>
+          <article class="card" data-category="industry" data-search="EE Times Japan 半導体 電子部品 エレクトロニクス">
+            <div class="card-top"><span class="tag">電子・半導体</span><span class="external">↗</span></div>
+            <a href="https://eetimes.itmedia.co.jp/" target="_blank" rel="noopener noreferrer"><h3>EE Times Japan</h3></a>
+            <p>半導体、電子部品、設計技術、エレクトロニクス業界のニュースと解説。</p>
+            <div class="url">eetimes.itmedia.co.jp</div>
+          </article>
+          <article class="card" data-category="industry" data-search="Newswitch ニュースイッチ 日刊工業新聞 技術 産業">
+            <div class="card-top"><span class="tag">産業・技術</span><span class="external">↗</span></div>
+            <a href="https://newswitch.jp/keyword/detail/22629" target="_blank" rel="noopener noreferrer"><h3>Newswitch（指定キーワード）</h3></a>
+            <p>日刊工業新聞系のニュースサイト。いただいたURLのキーワード特集ページを登録。</p>
+            <div class="url">newswitch.jp/keyword/detail/22629</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-section="tech">
+        <div class="section-head"><h2>IT・テクノロジー・総合ニュース</h2><small>デジタル技術、社会とテクノロジー</small></div>
+        <div class="grid">
+          <article class="card" data-category="tech" data-search="ITmedia NEWS IT ニュース デジタル">
+            <div class="card-top"><span class="tag">ITニュース</span><span class="external">↗</span></div>
+            <a href="https://www.itmedia.co.jp/news/" target="_blank" rel="noopener noreferrer"><h3>ITmedia NEWS</h3></a>
+            <p>IT・デジタル分野を中心に、ネット、企業、製品、社会に関するニュースを幅広く掲載。</p>
+            <div class="url">itmedia.co.jp/news</div>
+          </article>
+          <article class="card" data-category="tech" data-search="マイナビニュース テクノロジー 科学 IT">
+            <div class="card-top"><span class="tag">総合・技術</span><span class="external">↗</span></div>
+            <a href="https://news.mynavi.jp/" target="_blank" rel="noopener noreferrer"><h3>マイナビニュース</h3></a>
+            <p>幅広い分野を扱う総合ニュース。テクノロジー、サイエンス関連の記事もチェックできます。</p>
+            <div class="url">news.mynavi.jp</div>
+          </article>
+          <article class="card" data-category="tech" data-search="WIRED ワイアード テクノロジー 科学 未来 カルチャー">
+            <div class="card-top"><span class="tag">テック・カルチャー</span><span class="external">↗</span></div>
+            <a href="https://wired.jp/" target="_blank" rel="noopener noreferrer"><h3>WIRED</h3></a>
+            <p>テクノロジー、科学、ビジネス、カルチャーを横断し、未来の社会や技術を読み解くメディア。</p>
+            <div class="url">wired.jp</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-section="space">
+        <div class="section-head"><h2>宇宙・地球・自然</h2><small>宇宙開発、天文、地球環境、生物</small></div>
+        <div class="grid">
+          <article class="card" data-category="space" data-search="sorae ソラエ 宇宙 天文 ロケット 宇宙開発">
+            <div class="card-top"><span class="tag">宇宙・天文</span><span class="external">↗</span></div>
+            <a href="https://sorae.info/" target="_blank" rel="noopener noreferrer"><h3>sorae（そらえ）</h3></a>
+            <p>宇宙・天文分野のニュースメディア。宇宙開発、ロケット、天体観測、宇宙科学など。</p>
+            <div class="url">sorae.info</div>
+          </article>
+          <article class="card" data-category="space" data-search="National Geographic ナショナルジオグラフィック 自然 科学 地球">
+            <div class="card-top"><span class="tag">自然・地球</span><span class="external">↗</span></div>
+            <a href="https://natgeo.nikkeibp.co.jp/" target="_blank" rel="noopener noreferrer"><h3>ナショナル ジオグラフィック日本版</h3></a>
+            <p>自然、野生生物、地球環境、科学、探検などを写真と読み物で深く紹介。</p>
+            <div class="url">natgeo.nikkeibp.co.jp</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-section="display">
+        <div class="section-head"><h2>ディスプレイ・市場動向</h2><small>表示デバイス、パネル、調査レポート</small></div>
+        <div class="grid">
+          <article class="card" data-category="display" data-search="Bunseki K 分析K ディスプレイ 液晶 OLED">
+            <div class="card-top"><span class="tag">ディスプレイ</span><span class="external">↗</span></div>
+            <a href="https://www.bunsekik.com/ディスプレイ関連ニュース/" target="_blank" rel="noopener noreferrer"><h3>分析K｜ディスプレイ関連ニュース</h3></a>
+            <p>ディスプレイ関連ニュースをまとめたページ。表示技術やパネル関連の情報収集に。</p>
+            <div class="url">bunsekik.com</div>
+          </article>
+          <article class="card" data-category="display" data-search="UBI Research Focus OLED ディスプレイ 市場 調査">
+            <div class="card-top"><span class="tag">市場調査</span><span class="external">↗</span></div>
+            <a href="https://ubiresearchnet.com/en/focus" target="_blank" rel="noopener noreferrer"><h3>UBI Research｜Focus</h3></a>
+            <p>ディスプレイ産業などの市場・技術動向を扱う調査会社のフォーカス記事（英語）。</p>
+            <div class="url">ubiresearchnet.com/en/focus</div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="empty" id="empty">該当するサイトがありません。検索語や分野を変えてみてください。</div>
+    <div class="note">
+      <strong>メモ：</strong> リンク先の内容・カテゴリ説明はサイトの概要をもとにした簡単な紹介です。
+    </div>
+  </main>
+  <footer>Personal science &amp; technology reading list · GitHub Pages向け静的HTML</footer>
+
+  <script>
+    (() => {
+      const search = document.getElementById('search');
+      const buttons = [...document.querySelectorAll('.filter')];
+      const cards = [...document.querySelectorAll('.card')];
+      const sections = [...document.querySelectorAll('.section')];
+      const count = document.getElementById('count');
+      const empty = document.getElementById('empty');
+      let active = 'all';
+
+      function update() {
+        const q = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+          const categoryMatch = active === 'all' || card.dataset.category === active;
+          const text = (card.innerText + ' ' + card.dataset.search).toLocaleLowerCase();
+          const searchMatch = !q || text.includes(q);
+          const show = categoryMatch && searchMatch;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        sections.forEach(section => {
+          section.hidden = ![...section.querySelectorAll('.card')].some(card => !card.hidden);
+        });
+        count.textContent = `${visible} / ${cards.length}サイト`;
+        empty.style.display = visible ? 'none' : 'block';
+      }
+
+      search.addEventListener('input', update);
+      buttons.forEach(button => button.addEventListener('click', () => {
+        active = button.dataset.filter;
+        buttons.forEach(b => b.classList.toggle('active', b === button));
+        update();
+      }));
+      update();
+    })();
+  </script>
+</body>
+</html>
